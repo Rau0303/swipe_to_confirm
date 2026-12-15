@@ -1,0 +1,26 @@
+name: swipe_to_confirm
+description: >-
+  A customizable swipe to confirm button for Flutter with async loading,
+  success and failure states, haptics, RTL and screen reader support.
+version: 0.1.0
+repository: https://github.com/Rau0303/swipe_to_confirm
+issue_tracker: https://github.com/Rau0303/swipe_to_confirm/issues
+topics:
+  - button
+  - slider
+  - swipe
+  - widget
+  - ui
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
