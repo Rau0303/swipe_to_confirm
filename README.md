@@ -7,7 +7,9 @@ A "swipe to confirm" button for Flutter. The user drags a thumb along a track
 to confirm an action that should not happen by an accidental tap: a payment,
 a deletion, sending an order.
 
-<!-- TODO: demo GIF -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Rau0303/swipe_to_confirm/main/screenshots/demo.gif" width="320" alt="Paying for a ticket, deleting an account and unlocking a door with swipe to confirm buttons">
+</p>
 
 ## Features
 

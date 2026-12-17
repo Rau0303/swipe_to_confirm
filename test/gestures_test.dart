@@ -91,4 +91,27 @@ void main() {
       expect(tester.getTopLeft(arrow), start);
     });
   });
+
+  testWidgets('a swipe to the very end passes a high threshold',
+      (tester) async {
+    var calls = 0;
+    await tester.pumpWidget(
+      testApp(
+        SwipeToConfirm(
+          text: testText,
+          threshold: 0.95,
+          onConfirm: () {
+            calls++;
+          },
+        ),
+      ),
+    );
+
+    // The thumb travels the track width minus its own size (the height).
+    final track = tester.getRect(find.byType(SwipeToConfirm));
+    await tester.drag(arrow, Offset(track.width - track.height, 0));
+    await tester.pumpAndSettle();
+
+    expect(calls, 1);
+  });
 }

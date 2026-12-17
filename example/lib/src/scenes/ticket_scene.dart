@@ -226,7 +226,13 @@ class _Ticket extends StatelessWidget {
     return Stack(
       children: [
         card,
-        Positioned(right: 28, bottom: 64, child: _PaidStamp(visible: paid)),
+        // In the empty middle of the price rows, so no amount is covered.
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 66,
+          child: Center(child: _PaidStamp(visible: paid)),
+        ),
       ],
     );
   }
@@ -290,7 +296,6 @@ class _PaidStamp extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.85),
                 border: Border.all(color: _green, width: 2.5),
                 borderRadius: BorderRadius.circular(10),
               ),

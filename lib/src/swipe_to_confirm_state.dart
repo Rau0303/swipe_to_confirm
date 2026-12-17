@@ -350,6 +350,10 @@ class _SwipeToConfirmState extends State<SwipeToConfirm>
   Widget _buildThumb(SwipeToConfirmStyle style, double progress) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
+      // The thumb follows the finger from the touch, not from the point
+      // where the drag is recognized: otherwise the slop is lost and a
+      // swipe to the very end falls short of a high threshold.
+      dragStartBehavior: DragStartBehavior.down,
       onHorizontalDragStart: _onDragStart,
       onHorizontalDragUpdate: _onDragUpdate,
       onHorizontalDragEnd: _onDragEnd,
