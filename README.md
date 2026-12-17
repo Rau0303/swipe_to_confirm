@@ -8,7 +8,7 @@ to confirm an action that should not happen by an accidental tap: a payment,
 a deletion, sending an order.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Rau0303/swipe_to_confirm/main/screenshots/demo.gif" width="320" alt="Paying for a ticket, deleting an account and unlocking a door with swipe to confirm buttons">
+  <img src="https://raw.githubusercontent.com/Rau0303/swipe_to_confirm/main/screenshots/looks.gif" width="720" alt="Three swipe to confirm buttons in three different looks: paying for a train ticket, deleting an account and unlocking a front door">
 </p>
 
 ## Features
@@ -67,6 +67,10 @@ gets an iOS look: a white round thumb with a shadow on a translucent track,
 a `CupertinoActivityIndicator` and iOS system colors. On Android and other
 platforms it looks like the default `SwipeToConfirm`. Colors, icons and
 styles you pass still win.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Rau0303/swipe_to_confirm/main/screenshots/adaptive.gif" width="480" alt="The same payment button in the Android look and in the iOS look">
+</p>
 
 ### Theme
 
@@ -148,6 +152,15 @@ SwipeToConfirm(
 
 `height`, `thumbPadding`, `borderRadius`, the colors and `textStyle` fall back
 to `SwipeToConfirmTheme` before the defaults above.
+
+## Example app
+
+The [example](example) has three real scenes, each with its own look, and a
+playground with every option.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Rau0303/swipe_to_confirm/main/screenshots/demo.gif" width="300" alt="Paying for a ticket, deleting an account and unlocking a door, one after another">
+</p>
 
 ## Testing your app
 

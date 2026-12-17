@@ -76,29 +76,38 @@ void main() {
     return drag(start, Offset(track.width - track.height, 0), milliseconds);
   }
 
+  // `--dart-define=demo=single` swipes once on the open scene (see
+  // `--dart-define=scene=N`); the default plays all three scenes.
+  const mode = String.fromEnvironment('demo', defaultValue: 'story');
+
   testWidgets('demo', (tester) async {
     await tester.pumpWidget(const DemoApp());
     await wait(1500);
 
     // ignore: avoid_print
     print('RECORD_START');
-    await wait(1200);
+    await wait(mode == 'single' ? 700 : 1200);
 
-    // Ticket: pay, the stamp lands.
-    await swipe(tester);
-    await wait(2800);
+    if (mode == 'single') {
+      await swipe(tester);
+      await wait(3200);
+    } else {
+      // Ticket: pay, the stamp lands.
+      await swipe(tester);
+      await wait(2800);
 
-    // Account: delete, the items are crossed out.
-    await tap(tester, find.text('Account'));
-    await wait(1000);
-    await swipe(tester, milliseconds: 1100);
-    await wait(2600);
+      // Account: delete, the items are crossed out.
+      await tap(tester, find.text('Account'));
+      await wait(1000);
+      await swipe(tester, milliseconds: 1100);
+      await wait(2600);
 
-    // Door: unlock, the light spreads.
-    await tap(tester, find.text('Door'));
-    await wait(1000);
-    await swipe(tester);
-    await wait(2800);
+      // Door: unlock, the light spreads.
+      await tap(tester, find.text('Door'));
+      await wait(1000);
+      await swipe(tester);
+      await wait(2800);
+    }
 
     // ignore: avoid_print
     print('RECORD_END');

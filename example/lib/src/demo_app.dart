@@ -18,8 +18,15 @@ class _DemoAppState extends State<DemoApp> {
   // `--dart-define=scene=2` opens the third scene, handy for screenshots.
   int _index = const int.fromEnvironment('scene').clamp(0, 3);
 
-  /// `null` follows the device.
-  TargetPlatform? _platform;
+  /// `null` follows the device. `--dart-define=platform=android` (or `ios`)
+  /// forces a look, handy for screenshots.
+  TargetPlatform? _platform = switch (const String.fromEnvironment(
+    'platform',
+  )) {
+    'android' => TargetPlatform.android,
+    'ios' => TargetPlatform.iOS,
+    _ => null,
+  };
 
   ThemeData _theme(int index) {
     final theme = switch (index) {
