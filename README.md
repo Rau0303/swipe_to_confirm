@@ -18,18 +18,20 @@ a deletion, sending an order.
   shows a spinner, then a check mark or a cross.
 - **Failure handling.** A thrown error shows the failure state, sends the
   error to `onError` and brings the thumb back.
+- **Native look.** `SwipeToConfirm.adaptive` looks like iOS on iOS and like
+  Material elsewhere.
+- **App-wide theme** with `SwipeToConfirmTheme`, on top of your `ThemeData`.
 - **Controller.** Read the status, `reset()` or `confirm()` from code.
-- **Accessible.** Screen reader users confirm with a double tap, since a swipe
-  is hard to perform with assistive technology.
+- **Accessible.** Screen reader users confirm with a double tap. Keyboard users
+  focus the button with Tab and confirm with Enter or Space.
+- **Feels right.** The thumb stays under the finger, haptic feedback marks the
+  threshold and the result, and a tap nudges the thumb to show that a swipe
+  is needed.
 - **Right-to-left** text direction is supported.
-- **Haptic feedback** at the threshold and on the result.
-- **Adaptive.** `SwipeToConfirm.adaptive` looks native on iOS and Android.
-- **App-wide theme** with `SwipeToConfirmTheme`.
-- **Keyboard**: focus with Tab, confirm with Enter or Space.
-- **Tap hint**: a tap nudges the thumb to show that a swipe is needed.
 - **Customizable**: colors, size, corners, icons, a shimmer hint or a fully
   custom thumb.
-- No dependencies besides Flutter.
+- No dependencies besides Flutter. Works on Android, iOS, web, macOS, Windows
+  and Linux with Flutter 3.27 or later.
 
 ## Getting started
 
@@ -101,17 +103,19 @@ SwipeToConfirm(
   onConfirm: deleteItem,
 );
 
-controller.status;  // SwipeToConfirmStatus.idle, dragging, loading, success or failure
-controller.reset(); // move the thumb back
+controller.status;    // idle, dragging, loading, success or failure
+controller.reset();   // move the thumb back
 controller.confirm(); // run onConfirm as if the user swiped
 ```
 
 `SwipeToConfirmController` is a `ChangeNotifier`, so you can listen to it with
-`ListenableBuilder`.
+`ListenableBuilder`. Dispose it with the `State` that created it.
 
 ### Custom thumb
 
 ```dart
+import 'dart:math' show pi;
+
 SwipeToConfirm(
   text: 'Swipe to unlock',
   onConfirm: unlock,
@@ -126,6 +130,10 @@ SwipeToConfirm(
 )
 ```
 
+`progress` goes from `0.0` to `1.0` as the thumb travels. Without a
+`thumbBuilder`, change single parts with `icon`, `loadingIndicator`,
+`successIcon` and `failureIcon`.
+
 ## Parameters
 
 | Parameter | Default | Description |
@@ -137,22 +145,31 @@ SwipeToConfirm(
 | `height` | `56` | Height of the track. |
 | `thumbPadding` | `4` | Space between the track and the thumb. |
 | `borderRadius` | fully rounded | Corners of the track and the thumb. |
-| `trackColor`, `progressColor`, `thumbColor`, `iconColor` | from `ColorScheme` | Colors. |
-| `successColor`, `failureColor` | `thumbColor`, `ColorScheme.error` | Thumb color after the result. |
-| `icon`, `loadingIndicator`, `successIcon`, `failureIcon` | Material icons | Thumb content for each state. |
+| `textStyle` | `titleMedium` in `onSurfaceVariant` | Style of `text`. |
+| `trackColor` | `surfaceContainerHighest` | Color of the track. |
+| `thumbColor` | `primary` | Color of the thumb. |
+| `iconColor` | `onPrimary` | Color of the icons on the thumb. |
+| `progressColor` | `thumbColor` at 24% | Fill that follows the thumb. |
+| `successColor`, `failureColor` | `thumbColor`, `error` | Thumb color after the result. |
+| `icon`, `loadingIndicator`, `successIcon`, `failureIcon` | arrow, spinner, check, cross | Thumb content for each state. |
 | `thumbBuilder` | `null` | Replaces the whole thumb. |
-| `shimmer` | `false` | Light running over the text while idle. |
+| `shimmer`, `shimmerColor` | `false`, `surface` | Light running over the text while idle. |
 | `enableHaptics` | `true` | Haptic feedback. |
+| `tapHint` | `true` | A tap nudges the thumb. A tap never confirms. |
 | `resetAfterSuccess` | `null` | Go back to idle after this delay. `null` keeps the success state. |
 | `failureDuration` | `900 ms` | How long the failure state is shown. |
+| `resetDuration` | `300 ms` | How long the thumb takes to go back. |
 | `controller` | `null` | A `SwipeToConfirmController`. |
 | `onStatusChanged` | `null` | Called on every status change. |
 | `semanticLabel` | `text` | Label for screen readers. |
 | `focusNode`, `autofocus` | `null`, `false` | Keyboard focus. Enter or Space confirms. |
-| `tapHint` | `true` | A tap nudges the thumb. A tap never confirms. |
 
-`height`, `thumbPadding`, `borderRadius`, the colors and `textStyle` fall back
-to `SwipeToConfirmTheme` before the defaults above.
+The colors come from your `ColorScheme`. In the iOS look of
+`SwipeToConfirm.adaptive` the defaults are iOS ones instead: a white thumb,
+`systemGreen` and `systemRed` for the result and no fill behind the thumb.
+
+`height`, `thumbPadding`, `borderRadius`, `textStyle` and the colors fall back
+to `SwipeToConfirmTheme` before these defaults.
 
 ## Apps on material_ui
 
@@ -182,6 +199,11 @@ playground with every option.
 widget tests while the button is idle. The same applies to the default
 loading spinner while `onConfirm` is running.
 
+## Feedback
+
+Found a bug or missing an option?
+[Open an issue](https://github.com/Rau0303/swipe_to_confirm/issues).
+
 ## License
 
-MIT
+[MIT](LICENSE)
