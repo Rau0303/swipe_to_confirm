@@ -1,5 +1,9 @@
 import 'dart:ui' show lerpDouble;
 
+// Deprecated in Flutter 3.50 in favor of package:material_ui and
+// package:cupertino_ui. Kept so the package works with apps that have not
+// migrated; the move comes in a major release.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../swipe_to_confirm.dart';

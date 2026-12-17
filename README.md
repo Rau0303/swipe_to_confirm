@@ -154,6 +154,18 @@ SwipeToConfirm(
 `height`, `thumbPadding`, `borderRadius`, the colors and `textStyle` fall back
 to `SwipeToConfirmTheme` before the defaults above.
 
+## Apps on material_ui
+
+Flutter 3.50 moved Material and Cupertino into the `material_ui` and
+`cupertino_ui` packages. This package still uses the built-in libraries, so it
+works with Flutter 3.27 and later and with apps that have not migrated.
+
+If your app already uses `material_ui`, wrap it in
+`MaterialUiCompatibilityBridge`, as the
+[migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui)
+describes, so the button picks up your theme. A version built on `material_ui`
+will come as a new major release.
+
 ## Example app
 
 The [example](example) has three real scenes, each with its own look, and a
