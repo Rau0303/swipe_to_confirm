@@ -1,6 +1,7 @@
 # swipe_to_confirm
 
 [![pub package](https://img.shields.io/pub/v/swipe_to_confirm.svg)](https://pub.dev/packages/swipe_to_confirm)
+[![CI](https://github.com/Rau0303/swipe_to_confirm/actions/workflows/ci.yml/badge.svg)](https://github.com/Rau0303/swipe_to_confirm/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A "swipe to confirm" button for Flutter. The user drags a thumb along a track
