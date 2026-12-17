@@ -34,5 +34,8 @@ jobs:
           flutter pub get
           flutter analyze
 
+      - name: Show files the tools changed
+        run: git diff
+
       - name: Check the package can be published
         run: dart pub publish --dry-run
